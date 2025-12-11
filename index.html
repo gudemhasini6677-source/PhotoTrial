@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoTrail - Travel Stories</title>
+
+    <style>
+        /* Light Theme Colors */
+        :root {
+            --bg: #f7faff;
+            --card: #ffffff;
+            --primary: #77a8e3;
+            --text: #333;
+            --border: #d7e3f0;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* Header */
+        header {
+            background: var(--card);
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 60px;
+            text-align: center;
+            background: #eaf2fb;
+        }
+
+        /* Section */
+        .section {
+            padding: 40px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Inputs */
+        input, textarea, button {
+            margin-top: 10px;
+            display: block;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Button */
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Photo & Story Cards */
+        #photoGallery, #storyList {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .photo-card, .story-card {
+            background: var(--card);
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .photo-card img, .story-card img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        /* Map Box */
+        .map-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>📸 PhotoTrail</h1>
+        <nav>
+            <a href="#upload">Upload</a>
+            <a href="#stories">Stories</a>
+            <a href="#map">Map</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h2>Capture your journey, share your story</h2>
+        <p>Create visual travel memories using photos and interactive maps.</p>
+    </section>
+
+    <!-- UPLOAD SECTION -->
+    <section id="upload" class="section">
+        <h2>Upload Photos</h2>
+        <p>Select your travel photos and add captions.</p>
+
+        <input type="file" id="photoInput" multiple>
+        <textarea id="captionInput" placeholder="Write a caption..."></textarea>
+        <button onclick="addPhoto()">Add Photo</button>
+
+        <div id="photoGallery"></div>
+    </section>
+
+    <!-- STORIES SECTION -->
+    <section id="stories" class="section">
+        <h2>Travel Stories</h2>
+        <div id="storyList"></div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section id="map" class="section">
+        <h2>Map of Your Travels</h2>
+        <div class="map-box">
+            <p>🗺️ Interactive map placeholder<br>(You can replace this with Google Maps API)</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 PhotoTrail — Travel & Explore</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let photos = [];
+        let stories = [];
+
+        // Add Photo
+        function addPhoto() {
+            const input = document.getElementById("photoInput");
+            const caption = document.getElementById("captionInput").value;
+
+            if (input.files.length === 0) {
+                alert("Please select at least one photo.");
+                return;
+            }
+
+            [...input.files].forEach(file => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    photos.push({ img: reader.result, caption });
+                    displayPhotos();
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById("captionInput").value = "";
+        }
+
+        // Show photos in gallery
+        function displayPhotos() {
+            const gallery = document.getElementById("photoGallery");
+            gallery.innerHTML = "";
+
+            photos.forEach((photo, index) => {
+                gallery.innerHTML += `
+                    <div class="photo-card">
+                        <img src="${photo.img}">
+                        <p>${photo.caption}</p>
+                        <button onclick="createStory(${index})">Create Story</button>
+                    </div>
+                `;
+            });
+        }
+
+        // Convert photo to story
+        function createStory(index) {
+            const story = {
+                title: "My Travel Story",
+                image: photos[index].img,
+                caption: photos[index].caption
+            };
+
+            stories.push(story);
+            displayStories();
+        }
+
+        // Display travel stories
+        function displayStories() {
+            const list = document.getElementById("storyList");
+            list.innerHTML = "";
+
+            stories.forEach(story => {
+                list.innerHTML += `
+                    <div class="story-card">
+                        <img src="${story.image}">
+                        <h3>${story.title}</h3>
+                        <p>${story.caption}</p>
+                    </div>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>
